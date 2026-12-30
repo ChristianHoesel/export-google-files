@@ -93,7 +93,10 @@ Die ZIP-Dateien enthalten das komplette JDK 25 - einfach entpacken und starten!
 #### Voraussetzungen
 
 - **Java 25** oder höher
-- Maven 3.6 oder höher
+- Internetverbindung beim ersten Maven-Wrapper-Aufruf
+
+Der Maven Wrapper lädt die benötigte Maven-Version automatisch herunter. Unter
+Windows ersetzen Sie `./mvnw` in den folgenden Befehlen durch `.\mvnw.cmd`.
 
 #### Repository klonen
 
@@ -119,14 +122,14 @@ cd export-google-files
 ## Projekt bauen (nur für Entwickler)
 
 ```bash
-mvn clean package
+./mvnw clean package
 ```
 
 ### Self-contained Executable erstellen
 
 ```bash
 # Erst JAR bauen
-mvn clean package
+./mvnw clean package
 
 # Self-contained App erstellen (auf jeweiligem Betriebssystem ausführen)
 jpackage --input target --name TakeoutProcessor \
@@ -145,7 +148,7 @@ jpackage --input target --name TakeoutProcessor \
 
 ```bash
 # Mit JavaFX Maven Plugin
-mvn javafx:run
+./mvnw javafx:run
 
 # Oder als JAR
 java -jar target/google-photos-export-1.0.0-SNAPSHOT-jar-with-dependencies.jar
@@ -284,31 +287,31 @@ Die Dateien behalten ihre EXIF-Metadaten und können direkt in jeden Cloud-Diens
 ### Projekt bauen
 
 ```bash
-mvn clean compile
+./mvnw clean compile
 ```
 
 ### Tests ausführen
 
 ```bash
-mvn test
+./mvnw test
 ```
 
 ### JavaFX-Anwendung starten (Entwicklung)
 
 ```bash
-mvn javafx:run
+./mvnw javafx:run
 ```
 
 ### JAR mit Abhängigkeiten erstellen
 
 ```bash
-mvn package
+./mvnw package
 ```
 
 ## Technologie-Stack
 
 - **Java 25** - Java LTS Version
-- **JavaFX 21** - Moderne Desktop-GUI
+- **JavaFX 25** - Moderne Desktop-GUI
 - **Apache Commons Imaging** - EXIF & XMP Metadaten schreiben
 - **Apache Commons Codec** - SHA-256 Hashing für Duplikaterkennung
 - **Adobe XMP Core** - XMP-Packet-Generierung
