@@ -424,11 +424,12 @@ public class TakeoutProcessorApp extends Application {
             alert.setTitle("Scan-Ergebnisse");
             alert.setHeaderText("Gefundene Dateien");
             alert.setContentText(String.format(
-                "Gesamt: %d Dateien\n" +
-                "Bilder mit Metadaten: %d\n" +
-                "Videos mit Metadaten: %d\n" +
-                "Dateien ohne Metadaten: %d\n" +
-                "Dateien mit GPS: %d",
+                """
+                Gesamt: %d Dateien
+                Bilder mit Metadaten: %d
+                Videos mit Metadaten: %d
+                Dateien ohne Metadaten: %d
+                Dateien mit GPS: %d""",
                 stats.totalFiles, stats.imagesWithMetadata, stats.videosWithMetadata,
                 stats.filesWithoutMetadata, stats.filesWithGeoData
             ));
@@ -528,10 +529,12 @@ public class TakeoutProcessorApp extends Application {
                     public void onComplete(int success, int errors, int skipped) {
                         Platform.runLater(() -> {
                             String msg = String.format(
-                                "Verarbeitung abgeschlossen!\n\n" +
-                                "Erfolgreich: %d\n" +
-                                "Fehlgeschlagen: %d\n" +
-                                "Übersprungen: %d",
+                                """
+                                Verarbeitung abgeschlossen!
+
+                                Erfolgreich: %d
+                                Fehlgeschlagen: %d
+                                Übersprungen: %d""",
                                 success, errors, skipped
                             );
                             progressLabel.setText(msg);

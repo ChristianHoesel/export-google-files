@@ -70,7 +70,7 @@ class GoogleTakeoutServiceTest {
 
         assertEquals(1, results.size(), "Should find one media file");
         
-        GoogleTakeoutService.MediaFileWithMetadata result = results.get(0);
+        GoogleTakeoutService.MediaFileWithMetadata result = results.getFirst();
         assertEquals("test.jpg", result.getMediaFile().getName());
         assertNotNull(result.getMetadata(), "Metadata should be loaded");
         assertEquals("Test description", result.getMetadata().getDescription());
@@ -89,7 +89,7 @@ class GoogleTakeoutServiceTest {
 
         assertEquals(1, results.size(), "Should find one media file");
         
-        GoogleTakeoutService.MediaFileWithMetadata result = results.get(0);
+        GoogleTakeoutService.MediaFileWithMetadata result = results.getFirst();
         assertEquals("orphan.jpg", result.getMediaFile().getName());
         assertNull(result.getMetadata(), "Metadata should be null");
         assertTrue(result.isImage(), "Should be recognized as image");
@@ -116,7 +116,7 @@ class GoogleTakeoutServiceTest {
 
         assertEquals(1, results.size(), "Should find one media file");
         
-        GoogleTakeoutService.MediaFileWithMetadata result = results.get(0);
+        GoogleTakeoutService.MediaFileWithMetadata result = results.getFirst();
         assertTrue(result.isVideo(), "Should be recognized as video");
         assertFalse(result.isImage(), "Should not be recognized as image");
     }
