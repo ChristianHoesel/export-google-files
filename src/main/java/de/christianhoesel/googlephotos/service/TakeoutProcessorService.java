@@ -8,7 +8,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -290,10 +289,10 @@ public class TakeoutProcessorService {
 			if (albumDateTime != null) {
 				// Create YYYY/Album folder structure
 				String year = String.valueOf(albumDateTime.getYear());
-				return Paths.get(baseDir.toString(), year, album).toFile();
+				return Path.of(baseDir.toString(), year, album).toFile();
 			} else {
 				// No date available, put in "Unknown_Date/Album" folder
-				return Paths.get(baseDir.toString(), "Unknown_Date", album).toFile();
+				return Path.of(baseDir.toString(), "Unknown_Date", album).toFile();
 			}
 
 		case BY_MONTH:
@@ -303,7 +302,7 @@ public class TakeoutProcessorService {
 				// Create YYYY/MM folder structure
 				String year = String.valueOf(dateTime.getYear());
 				String month = String.format("%02d", dateTime.getMonthValue());
-				return Paths.get(baseDir.toString(), year, month).toFile();
+				return Path.of(baseDir.toString(), year, month).toFile();
 			} else {
 				// No date available, put in "Unknown_Date" folder
 				return new File(baseDir, "Unknown_Date");
@@ -642,8 +641,8 @@ public class TakeoutProcessorService {
 			if (!dates.isEmpty()) {
 				// Sort to find the earliest date
 				dates.sort(java.util.Comparator.naturalOrder());
-				albumDates.put(entry.getKey(), dates.get(0));
-				logger.debug("Album '{}' earliest date: {}", entry.getKey(), dates.get(0));
+				albumDates.put(entry.getKey(), dates.getFirst());
+				logger.debug("Album '{}' earliest date: {}", entry.getKey(), dates.getFirst());
 			}
 		}
 		

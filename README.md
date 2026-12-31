@@ -2,8 +2,8 @@
 
 Ein Java-Programm mit moderner JavaFX-Benutzeroberfläche zum Verarbeiten von Google Takeout Exporten. Die App liest JSON-Metadaten, schreibt sie als EXIF- und XMP-Metadaten in die Fotos und organisiert die Dateien flexibel nach Monat, Album oder flach.
 
-![Java Version](https://img.shields.io/badge/Java-21-orange)
-![JavaFX](https://img.shields.io/badge/JavaFX-21-blue)
+![Java Version](https://img.shields.io/badge/Java-25-orange)
+![JavaFX](https://img.shields.io/badge/JavaFX-25-blue)
 ![License](https://img.shields.io/badge/License-Apache%202.0-green)
 ![Build](https://github.com/ChristianHoesel/export-google-files/actions/workflows/ci.yml/badge.svg)
 
@@ -84,7 +84,7 @@ Laden Sie die passende ZIP-Datei für Ihr Betriebssystem herunter - **keine Inst
 | macOS | `TakeoutProcessor-macos.zip` | Entpacken → `TakeoutProcessor.app` starten |
 | Linux | `TakeoutProcessor-linux.zip` | Entpacken → `./TakeoutProcessor` ausführen |
 
-Die ZIP-Dateien enthalten das komplette JDK 21 - einfach entpacken und starten!
+Die ZIP-Dateien enthalten das komplette JDK 25 - einfach entpacken und starten!
 
 **Download:** Gehen Sie zu [Actions](../../actions) → Wählen Sie den neuesten erfolgreichen Build → Download Artifacts
 
@@ -92,8 +92,11 @@ Die ZIP-Dateien enthalten das komplette JDK 21 - einfach entpacken und starten!
 
 #### Voraussetzungen
 
-- **Java 21** oder höher
-- Maven 3.6 oder höher
+- **Java 25** oder höher
+- Internetverbindung beim ersten Maven-Wrapper-Aufruf
+
+Der Maven Wrapper lädt die benötigte Maven-Version automatisch herunter. Unter
+Windows ersetzen Sie `./mvnw` in den folgenden Befehlen durch `.\mvnw.cmd`.
 
 #### Repository klonen
 
@@ -119,14 +122,14 @@ cd export-google-files
 ## Projekt bauen (nur für Entwickler)
 
 ```bash
-mvn clean package
+./mvnw clean package
 ```
 
 ### Self-contained Executable erstellen
 
 ```bash
 # Erst JAR bauen
-mvn clean package
+./mvnw clean package
 
 # Self-contained App erstellen (auf jeweiligem Betriebssystem ausführen)
 jpackage --input target --name TakeoutProcessor \
@@ -145,7 +148,7 @@ jpackage --input target --name TakeoutProcessor \
 
 ```bash
 # Mit JavaFX Maven Plugin
-mvn javafx:run
+./mvnw javafx:run
 
 # Oder als JAR
 java -jar target/google-photos-export-1.0.0-SNAPSHOT-jar-with-dependencies.jar
@@ -284,31 +287,31 @@ Die Dateien behalten ihre EXIF-Metadaten und können direkt in jeden Cloud-Diens
 ### Projekt bauen
 
 ```bash
-mvn clean compile
+./mvnw clean compile
 ```
 
 ### Tests ausführen
 
 ```bash
-mvn test
+./mvnw test
 ```
 
 ### JavaFX-Anwendung starten (Entwicklung)
 
 ```bash
-mvn javafx:run
+./mvnw javafx:run
 ```
 
 ### JAR mit Abhängigkeiten erstellen
 
 ```bash
-mvn package
+./mvnw package
 ```
 
 ## Technologie-Stack
 
-- **Java 21** - Java LTS Version
-- **JavaFX 21** - Moderne Desktop-GUI
+- **Java 25** - Java LTS Version
+- **JavaFX 25** - Moderne Desktop-GUI
 - **Apache Commons Imaging** - EXIF & XMP Metadaten schreiben
 - **Apache Commons Codec** - SHA-256 Hashing für Duplikaterkennung
 - **Adobe XMP Core** - XMP-Packet-Generierung

@@ -90,8 +90,7 @@ class TakeoutProcessorServiceTest {
         ImageMetadata imageMetadata = Imaging.getMetadata(resultFile);
         assertNotNull(imageMetadata, "Should have metadata");
         
-        if (imageMetadata instanceof JpegImageMetadata) {
-            JpegImageMetadata jpegMetadata = (JpegImageMetadata) imageMetadata;
+        if (imageMetadata instanceof JpegImageMetadata jpegMetadata) {
             TiffImageMetadata exif = jpegMetadata.getExif();
             
             if (exif != null) {
@@ -262,8 +261,7 @@ class TakeoutProcessorServiceTest {
 
         // Read EXIF and verify album was written
         ImageMetadata imageMetadata = Imaging.getMetadata(resultFile);
-        if (imageMetadata instanceof JpegImageMetadata) {
-            JpegImageMetadata jpegMetadata = (JpegImageMetadata) imageMetadata;
+        if (imageMetadata instanceof JpegImageMetadata jpegMetadata) {
             TiffImageMetadata exif = jpegMetadata.getExif();
             
             if (exif != null) {
